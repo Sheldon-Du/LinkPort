@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网页视频提取器 · LinkPort</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+  <header class="page-heading">
+    <div class="brand">
+      <img src="icons/128.png" width="42" height="42" alt="">
+      <div class="brand-name">
+        <h1>LinkPort</h1>
+        <p class="page-name" id="page-name"></p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="secondary" id="scan" type="button">重新扫描</button>
+      <button class="secondary" id="linkport" type="button">LinkPort</button>
+    </div>
+  </header>
+  <main>
+    <p class="notice" id="status" role="status" aria-live="polite">正在扫描当前标签页…</p>
+    <div class="youtube-button" id="youtube-entry" hidden>
+      <button class="primary" id="youtube" type="button">解析 YouTube 视频</button>
+    </div>
+    <div class="series-entry" id="tiktok-account-entry" hidden>
+      <button class="primary" id="download-tiktok-account" type="button">下载此账号（最多 50 条）</button>
+    </div>
+    <section id="current-video" aria-labelledby="current-heading" hidden>
+      <h2 id="current-heading">当前视频</h2>
+      <img class="current-thumbnail" id="current-thumbnail" alt="当前视频画面" hidden>
+      <p class="current-title" id="current-title" hidden></p>
+      <ul class="media-list" id="current-media" aria-label="当前视频下载"></ul>
+      <div class="actions" id="current-fallback" hidden>
+        <button class="primary" id="resolve-current" type="button">解析并保存当前视频</button>
+        <button class="secondary" id="open-post" type="button" hidden>打开独立作品页</button>
+      </div>
+      <div class="series-entry" id="series-entry" hidden>
+        <button class="secondary" id="download-series" type="button">下载整个系列</button>
+        <p class="details">从当前一集开始，自动命名。每集保存完成后等 10 秒再打开下一集。</p>
+      </div>
+    </section>
+    <details id="other-videos" hidden>
+      <summary id="other-heading">其他候选视频</summary>
+      <ul class="media-list" id="other-media" aria-label="其他候选视频"></ul>
+    </details>
+    <ul class="media-list" id="media" aria-label="视频资源"></ul>
+  </main>
+  <template id="row">
+    <li class="card">
+      <div class="card-heading">
+        <span class="format"></span>
+        <strong class="filename"></strong>
+      </div>
+      <p class="details"></p>
+      <label class="download-name" hidden>
+        <span>文件名</span>
+        <input class="download-name-input" type="text" spellcheck="false">
+        <span class="download-name-extension" aria-hidden="true"></span>
+      </label>
+      <div class="actions">
+        <button class="primary save" type="button"></button>
+        <button class="secondary linkport-save" type="button" hidden>用 LinkPort 保存</button>
+        <button class="secondary preview-toggle" type="button" aria-expanded="false" hidden>预览</button>
+        <button class="secondary copy" type="button">复制链接</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>保存 YouTube 视频</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="youtube-page.js"></script>
+</head>
+<body class="merge-page">
+  <main class="merge-panel youtube-panel">
+    <header>
+      <h1>保存 YouTube 视频</h1>
+      <p class="page-name" id="video-link"></p>
+    </header>
+    <form class="resolver" id="resolve">
+      <button class="primary" id="send" disabled type="submit">后台解析</button>
+    </form>
+    <p class="notice" id="status" role="status" aria-live="polite" hidden></p>
+    <div class="mux-controls" id="mux-controls" hidden>
+      <progress id="progress" max="1" aria-label="文件保存进度"></progress>
+      <button class="secondary" id="cancel" type="button">取消</button>
+    </div>
+    <ul class="media-list" id="media" aria-label="可保存的画质"></ul>
+  </main>
+</body>
+</html>

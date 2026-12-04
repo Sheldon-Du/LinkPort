@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抖音系列下载</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="douyin-series.js"></script>
+</head>
+<body class="merge-page">
+  <main class="merge-panel">
+    <header>
+      <h1>下载抖音系列</h1>
+      <p class="page-name" id="series-name"></p>
+      <p class="page-name" id="series-directory" hidden></p>
+    </header>
+    <p class="notice" id="status" role="status" aria-live="polite">正在检查当前作品和合集…</p>
+    <p class="details">下载期间请保留此页和原来的抖音标签页。</p>
+    <div class="actions">
+      <button class="primary" id="choose-series-directory" type="button" hidden>选择文件夹并开始</button>
+      <button class="secondary" id="stop-series" type="button" disabled>取消并停止下载</button>
+      <button class="secondary" id="show-source" type="button">返回抖音标签页</button>
+    </div>
+    <section class="series-completed" aria-labelledby="series-completed-heading">
+      <h2 id="series-completed-heading">已下载</h2>
+      <ol id="completed"></ol>
+    </section>
+  </main>
+</body>
+</html>

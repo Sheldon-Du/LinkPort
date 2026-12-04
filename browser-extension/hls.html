@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>保存 HLS 视频</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="hls-page.js"></script>
+</head>
+<body class="merge-page">
+  <main class="merge-panel">
+    <header>
+      <h1>保存 HLS 视频</h1>
+      <p class="page-name" id="source-name"></p>
+    </header>
+    <div id="quality-controls" class="field" hidden>
+      <label for="quality">画质</label>
+      <select id="quality"></select>
+    </div>
+    <p class="notice" id="status" role="status" aria-live="polite">正在读取播放清单…</p>
+    <progress id="progress" aria-label="下载进度" hidden></progress>
+    <div class="actions">
+      <button class="primary" id="save" disabled type="button">选择位置并保存</button>
+      <button class="secondary" id="cancel" hidden type="button">取消</button>
+    </div>
+  </main>
+</body>
+</html>

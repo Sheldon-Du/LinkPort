@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTok 账号批量下载</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="tiktok-batch.js"></script>
+</head>
+<body class="merge-page">
+  <main class="merge-panel">
+    <header>
+      <h1>TikTok 账号批量下载</h1>
+      <p class="page-name" id="batch-account"></p>
+      <p class="page-name" id="batch-directory" hidden></p>
+    </header>
+    <p class="notice" id="status" role="status" aria-live="polite">正在检查保存文件夹…</p>
+    <progress id="batch-progress" max="50" value="0" aria-label="已处理作品" hidden></progress>
+    <p class="details" id="batch-counts" hidden></p>
+    <p class="details">下载期间请保留此页和原来的 TikTok 账号标签页。</p>
+    <div class="actions">
+      <button class="primary" id="choose-batch-directory" type="button" hidden>选择文件夹并开始</button>
+      <button class="secondary" id="stop-batch" type="button" disabled>取消并停止下载</button>
+      <button class="secondary" id="show-source" type="button">返回 TikTok 标签页</button>
+    </div>
+    <section class="series-completed" aria-labelledby="batch-results-heading">
+      <h2 id="batch-results-heading">处理结果</h2>
+      <ol id="batch-results"></ol>
+    </section>
+  </main>
+</body>
+</html>

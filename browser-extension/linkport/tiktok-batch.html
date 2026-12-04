@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTok 批量下载 · LinkPort</title>
+  <link rel="stylesheet" href="tiktok-batch.css">
+  <script type="module" src="tiktok-batch.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>TikTok 批量下载</h1>
+      <p id="account"></p>
+    </header>
+    <section aria-label="批量进度">
+      <div class="summary">
+        <p id="status" role="status" aria-live="polite">准备读取账号作品…</p>
+        <button id="stop" type="button">停止后续任务</button>
+      </div>
+      <progress id="progress" max="50" value="0" aria-label="已处理的作品"></progress>
+      <p id="counts"></p>
+    </section>
+    <ol id="activity" aria-label="作品处理结果"></ol>
+  </main>
+</body>
+</html>

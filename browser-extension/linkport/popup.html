@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkPort</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="../icons/128.png" width="46" height="46" alt="">
+    <div>
+      <h1>LinkPort 下载管理器</h1>
+      <p id="connection" role="status">正在检查本机连接…</p>
+    </div>
+  </header>
+  <main>
+    <label class="setting">
+      <span>自动弹出下载保存窗口</span>
+      <input id="auto" type="checkbox" disabled>
+    </label>
+    <p class="hint">可接管的文件会打开 LinkPort，请在窗口确认文件名和保存目录。</p>
+    <div class="actions">
+      <button id="scan" type="button">列出此页下载链接</button>
+      <button id="send" type="button" hidden>发送所选</button>
+    </div>
+    <div class="actions" id="tiktok-actions" hidden>
+      <button id="tiktok-batch" type="button" disabled>下载此账号（最多 50 条）</button>
+    </div>
+    <ul id="links"></ul>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>
