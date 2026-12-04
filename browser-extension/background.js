@@ -1,4 +1,4 @@
-import { captureResponse, classify, downloadFile, filenameFromTitle, webUrl } from "./media.js";
+import { captureResponse, classify, filenameFromTitle, webUrl } from "./media.js";
 import { findDouyinMedia, isDouyinPage, scanDouyinPlayer } from "./douyin.js";
 import { inspectDouyinSeries } from "./douyin-series-page.js";
 import { findTikTokMedia, isTikTokPage, scanTikTokPost } from "./tiktok.js";
@@ -46,19 +46,13 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   const url = selected || (info.mediaType !== "video" && (info.srcUrl || info.linkUrl));
   const referer = info.frameUrl || info.pageUrl;
   const send = entry => sendPrompt({ ...entry, referer });
-  const showResult = async result => {
-    await rememberStatus(result.message, result.ok && !result.needsAttention);
-    if (result.ok && !result.needsAttention) return;
-    const panel = new URL(chrome.runtime.getURL("linkport/popup.html"));
-    if (tab?.id) panel.searchParams.set("source", tab.id);
-    await chrome.tabs.create({ url: panel.href });
-  };
+  const showResult = result => rememberStatus(result.message, result.ok && !result.needsAttention);
   const operation = url ? send({ url }).then(showResult) : downloadFromContext(info, tab, listItems,
     async (file, { title } = {}) => {
       const filename = title ? filenameFromTitle(title, file.extension) : file.name;
-      const result = await send({ url: file.url, filename });
-      if (result.ok) await showResult(result);
-      else await downloadFile(file, { title });
+      await showResult(await send({ url: file.url, filename }));
+    }, {
+      onNeedsSelection: () => rememberStatus("请打开 LinkPort 扩展面板，在视频列表中选择要保存的资源。")
     });
   void operation.catch(error => {
     if (!/cancel/i.test(error.message)) logError(error);

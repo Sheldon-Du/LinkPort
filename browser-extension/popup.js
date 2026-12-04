@@ -7,6 +7,15 @@ import { parseTikTokProfile } from "./tiktok-profile.js";
 const scan = document.querySelector("#scan");
 const list = document.querySelector("#media");
 const status = document.querySelector("#status");
+const linkportStatus = document.querySelector("#linkport-status");
+function showLinkPortStatus(result) {
+  linkportStatus.textContent = result?.message || "";
+  linkportStatus.hidden = result?.successful !== false || !result.message;
+}
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.lastResult) showLinkPortStatus(changes.lastResult.newValue);
+});
+void chrome.storage.local.get("lastResult").then(({ lastResult }) => showLinkPortStatus(lastResult)).catch(() => {});
 const pageName = document.querySelector("#page-name");
 const template = document.querySelector("#row");
 const youtubeEntry = document.querySelector("#youtube-entry");
@@ -157,7 +166,7 @@ function addRow(item, destination = list, {
               filename: title ? filenameFromTitle(title, file.extension) : file.name,
               referer: sourceTab?.url
             } });
-            showStatus(result.message, !result.ok);
+            showStatus(result.message, !result.ok || result.needsAttention);
           } else {
             await downloadFile(file, { title });
             showStatus("下载已交给浏览器。");

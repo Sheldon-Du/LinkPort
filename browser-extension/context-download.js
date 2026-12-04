@@ -67,7 +67,7 @@ async function verifyFile(value) {
   }
 }
 
-export async function downloadFromContext(info, tab, listItems, save = downloadFile) {
+export async function downloadFromContext(info, tab, listItems, save = downloadFile, { onNeedsSelection } = {}) {
   const page = webUrl(info.pageUrl || tab?.url);
   if (!page || !Number.isSafeInteger(tab?.id) || tab.id < 0) return;
   const tabId = tab.id;
@@ -82,13 +82,16 @@ export async function downloadFromContext(info, tab, listItems, save = downloadF
     const inner = await chrome.webNavigation.getFrame({ tabId, frameId }).catch(() => null);
     return webUrl(inner?.url)?.href === frame.href;
   };
-  const choose = async () => {
-    if (await isCurrent()) await openPage("popup.html", { source: tabId });
+  const open = async (path, params) => {
+    if (!await isCurrent()) return;
+    if (onNeedsSelection) await onNeedsSelection();
+    else await openPage(path, params);
   };
+  const choose = () => open("popup.html", { source: tabId });
 
   if (!await isCurrent()) return;
   const watch = youtubeWatchUrl(page.href);
-  if (watch) return openPage("youtube.html", { video: new URL(watch).searchParams.get("v"), start: 1 });
+  if (watch) return open("youtube.html", { video: new URL(watch).searchParams.get("v"), start: 1 });
 
   const douyinPage = isDouyinPage(page.href);
   if (frame && frame.href !== page.href && (!clickedVideo || douyinPage || isTikTokPage(page.href) ||
@@ -122,7 +125,7 @@ export async function downloadFromContext(info, tab, listItems, save = downloadF
   if (!target) return choose();
   const item = result.items.find(candidate => candidate.url === target);
   if (item?.kind === "hls" && item.id) {
-    if (await isCurrent()) await openPage("hls.html", { tab: tabId, id: item.id });
+    await open("hls.html", { tab: tabId, id: item.id });
     return;
   }
   if (item?.kind === "dash") return choose();

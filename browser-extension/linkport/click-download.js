@@ -14,7 +14,7 @@
     const anchor = event.composedPath().find(node => node instanceof HTMLAnchorElement);
     if (!anchor?.href || anchor.relList.contains("external")) return;
     const target = anchor.target || document.querySelector("base[target]")?.target;
-    if (target && target.toLowerCase() !== "_self") return;
+    if (target && !["_self", "_blank"].includes(target.toLowerCase())) return;
     const url = new URL(anchor.href);
     if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) return;
     if (!anchor.hasAttribute("download") && (!directFile.test(url.pathname) || anchor.hasAttribute("onclick"))) return;

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "网页视频提取器 · LinkPort",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuCEXkGZATW6V2j0RcS5h5vNO8PG3empTp6lzP+iWrbZaABoXqlSCSQTwh8uebmTKzXeIVClOZ1HCvwNM8G+3H1cAHGgIgfsnvhNhUFEo2EWaxbSSIjJjjMa2wVkNvFWZ5jLD2zDH9u0pNsMJI1loEhNffr5HXOylZ0toElNfebTs4TWDWdkyy9hv7qN5wYnPfNoY2CaKhThpeX/9hSAKBqSKSlcN7EF4UmrjJWH2SBCECz6W2lAp5PM1txn/cM+BuYWSIs83/YIvnzXCeycN8tU3sQOmXwG1Ru16FQrpu3HyR54JYDgERZW0IZ+18hQxfssO//+WsMqpKC7sfsXDqwIDAQAB",
   "description": "识别当前网页的直接视频和流媒体清单，保存直接视频及受支持的 HLS 点播。",
   "minimum_chrome_version": "120",
